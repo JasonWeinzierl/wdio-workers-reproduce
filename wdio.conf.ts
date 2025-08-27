@@ -1,3 +1,9 @@
+const appPackage = process.env.APP_PACKAGE;
+if (!appPackage) throw new Error('APP_PACKAGE environment variable is not set');
+
+const appActivity = process.env.APP_ACTIVITY;
+if (!appActivity) throw new Error('APP_ACTIVITY environment variable is not set');
+
 export const config: WebdriverIO.Config = {
     //
     // ====================
@@ -55,10 +61,9 @@ export const config: WebdriverIO.Config = {
     capabilities: [{
         // capabilities for local Appium web tests on an Android Emulator
         platformName: 'Android',
-        browserName: 'Chrome',
-        'appium:deviceName': 'Android GoogleAPI Emulator',
-        'appium:platformVersion': '12.0',
-        'appium:automationName': 'UiAutomator2'
+        'appium:automationName': 'UiAutomator2',
+        'appium:appPackage': appPackage,
+        'appium:appActivity': appActivity,
     }],
 
     //
