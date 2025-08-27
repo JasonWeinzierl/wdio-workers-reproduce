@@ -72,10 +72,10 @@ export const config: WebdriverIO.Config = {
         'appium:appActivity': appActivity,
         'appium:udid': udid1,
         'wdio:specs': [
-            './test/specs/test-a.e2e.ts',
-            './test/specs/test-d.e2e.ts',
-            './test/specs/test-e.e2e.ts',
-            './test/specs/test-f.e2e.ts',
+            './test/specs/test-00.e2e.ts',
+            './test/specs/test-01.e2e.ts',
+            './test/specs/test-02.e2e.ts',
+            './test/specs/test-03.e2e.ts',
         ],
     }, {
         platformName: 'Android',
@@ -84,8 +84,8 @@ export const config: WebdriverIO.Config = {
         'appium:appActivity': appActivity,
         'appium:udid': udid2,
         'wdio:specs': [
-            './test/specs/test-b.e2e.ts',
-            './test/specs/test-c.e2e.ts',
+            './test/specs/test-10.e2e.ts',
+            './test/specs/test-11.e2e.ts',
         ],
     }],
 

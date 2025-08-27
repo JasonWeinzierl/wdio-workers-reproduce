@@ -1,10 +1,10 @@
 import { expect, driver, $ } from '@wdio/globals'
 
-describe('test-c', () => {
-    it('should wait for 5 seconds', async () => {
-        console.log('Waiting on test-c for 1 seconds...');
+describe('test-00', () => {
+    it('should wait for 10 seconds', async () => {
+        console.log('Waiting for 10 seconds...');
 
-        await driver.pause(1000)
+        await driver.pause(10)
 
         // Prove something is visible.
         await expect($('android.widget.FrameLayout')).toBeDisplayed()
