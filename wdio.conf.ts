@@ -1,3 +1,5 @@
+import type { Capabilities } from '@wdio/types';
+
 const appPackage = process.env.APP_PACKAGE;
 if (!appPackage) throw new Error('APP_PACKAGE environment variable is not set');
 
@@ -58,36 +60,14 @@ export const config: WebdriverIO.Config = {
     // and 30 processes will get spawned. The property handles how many capabilities
     // from the same test should run tests.
     //
-    maxInstances: 2,
+    maxInstances: 1, // Overridden in onPrepare.
     maxInstancesPerCapability: 1,
     //
     // If you have trouble getting all important capabilities together, check out the
     // Sauce Labs platform configurator - a great tool to configure your capabilities:
     // https://saucelabs.com/platform/platform-configurator
     //
-    capabilities: [{
-        platformName: 'Android',
-        'appium:automationName': 'UiAutomator2',
-        'appium:appPackage': appPackage,
-        'appium:appActivity': appActivity,
-        'appium:udid': udid1,
-        'wdio:specs': [
-            './test/specs/test-00.e2e.ts',
-            './test/specs/test-01.e2e.ts',
-            './test/specs/test-02.e2e.ts',
-            './test/specs/test-03.e2e.ts',
-        ],
-    }, {
-        platformName: 'Android',
-        'appium:automationName': 'UiAutomator2',
-        'appium:appPackage': appPackage,
-        'appium:appActivity': appActivity,
-        'appium:udid': udid2,
-        'wdio:specs': [
-            './test/specs/test-10.e2e.ts',
-            './test/specs/test-11.e2e.ts',
-        ],
-    }],
+    capabilities: [], // Overridden in onPrepare.
 
     //
     // ===================
@@ -187,8 +167,32 @@ export const config: WebdriverIO.Config = {
      * @param {object} config wdio configuration object
      * @param {Array.<Object>} capabilities list of capabilities details
      */
-    // onPrepare: function (config, capabilities) {
-    // },
+    onPrepare: function (config, capabilities) {
+        (capabilities as Capabilities.RequestedStandaloneCapabilities[]).push(...[{
+            platformName: 'Android',
+            'appium:automationName': 'UiAutomator2',
+            'appium:appPackage': appPackage,
+            'appium:appActivity': appActivity,
+            'appium:udid': udid1,
+            'wdio:specs': [
+                './test/specs/test-00.e2e.ts',
+                './test/specs/test-01.e2e.ts',
+                './test/specs/test-02.e2e.ts',
+                './test/specs/test-03.e2e.ts',
+            ],
+        }, {
+            platformName: 'Android',
+            'appium:automationName': 'UiAutomator2',
+            'appium:appPackage': appPackage,
+            'appium:appActivity': appActivity,
+            'appium:udid': udid2,
+            'wdio:specs': [
+                './test/specs/test-10.e2e.ts',
+                './test/specs/test-11.e2e.ts',
+            ],
+        }]);
+        config.maxInstances = 2;
+    },
     /**
      * Gets executed before a worker process is spawned and can be used to initialize specific service
      * for that worker as well as modify runtime environments in an async fashion.
