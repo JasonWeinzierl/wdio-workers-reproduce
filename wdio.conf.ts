@@ -4,6 +4,12 @@ if (!appPackage) throw new Error('APP_PACKAGE environment variable is not set');
 const appActivity = process.env.APP_ACTIVITY;
 if (!appActivity) throw new Error('APP_ACTIVITY environment variable is not set');
 
+const udid1 = process.env.UDID_1;
+if (!udid1) throw new Error('UDID_1 environment variable is not set');
+
+const udid2 = process.env.UDID_2;
+if (!udid2) throw new Error('UDID_2 environment variable is not set');
+
 export const config: WebdriverIO.Config = {
     //
     // ====================
@@ -52,18 +58,35 @@ export const config: WebdriverIO.Config = {
     // and 30 processes will get spawned. The property handles how many capabilities
     // from the same test should run tests.
     //
-    maxInstances: 10,
+    maxInstances: 2,
+    maxInstancesPerCapability: 1,
     //
     // If you have trouble getting all important capabilities together, check out the
     // Sauce Labs platform configurator - a great tool to configure your capabilities:
     // https://saucelabs.com/platform/platform-configurator
     //
     capabilities: [{
-        // capabilities for local Appium web tests on an Android Emulator
         platformName: 'Android',
         'appium:automationName': 'UiAutomator2',
         'appium:appPackage': appPackage,
         'appium:appActivity': appActivity,
+        'appium:udid': udid1,
+        'wdio:specs': [
+            './test/specs/test-a.e2e.ts',
+            './test/specs/test-d.e2e.ts',
+            './test/specs/test-e.e2e.ts',
+            './test/specs/test-f.e2e.ts',
+        ],
+    }, {
+        platformName: 'Android',
+        'appium:automationName': 'UiAutomator2',
+        'appium:appPackage': appPackage,
+        'appium:appActivity': appActivity,
+        'appium:udid': udid2,
+        'wdio:specs': [
+            './test/specs/test-b.e2e.ts',
+            './test/specs/test-c.e2e.ts',
+        ],
     }],
 
     //
