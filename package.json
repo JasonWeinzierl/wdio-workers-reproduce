@@ -4,11 +4,11 @@
   "packageManager": "yarn@4.9.4+sha512.7b1cb0b62abba6a537b3a2ce00811a843bea02bcf53138581a6ae5b1bf563f734872bd47de49ce32a9ca9dcaff995aa789577ffb16811da7c603dcf69e73750b",
   "devDependencies": {
     "@types/jasmine": "^5.1.9",
-    "@wdio/appium-service": "^9.19.2",
-    "@wdio/cli": "^9.19.2",
-    "@wdio/jasmine-framework": "^9.19.2",
-    "@wdio/local-runner": "^9.19.2",
-    "@wdio/spec-reporter": "^9.19.2",
+    "@wdio/appium-service": "^9.21.0",
+    "@wdio/cli": "^9.21.1",
+    "@wdio/jasmine-framework": "^9.21.0",
+    "@wdio/local-runner": "^9.21.0",
+    "@wdio/spec-reporter": "^9.20.0",
     "appium": "^3.0.1",
     "appium-uiautomator2-driver": "^5.0.0"
   },
